@@ -53,24 +53,24 @@ export default function Home() {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setAuthLoading(false);
+      if (session) {
+        fetchStudents();
+      }
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
+      if (session) {
+        fetchStudents();
+      } else {
+        setStudents([]);
+      }
     });
 
     return () => subscription.unsubscribe();
   }, []);
-
-  useEffect(() => {
-    if (session) {
-      fetchStudents();
-    } else {
-      setStudents([]);
-    }
-  }, [session]);
 
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
