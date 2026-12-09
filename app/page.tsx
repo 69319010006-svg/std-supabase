@@ -205,7 +205,7 @@ export default function Home() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-500 text-sm">
+      <div className="min-h-screen bg-[#F6F5EC] flex items-center justify-center text-[#687363] text-sm">
         กำลังตรวจสอบสถานะการเข้าสู่ระบบ...
       </div>
     );
@@ -213,13 +213,13 @@ export default function Home() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
-        <div className="bg-white rounded-xl shadow-md border border-slate-200 max-w-md w-full p-8">
+      <div className="min-h-screen bg-[#F6F5EC] flex items-center justify-center px-4">
+        <div className="bg-[#FFFDF9] rounded-xl shadow-md border border-[#D8E2D0] max-w-md w-full p-8">
           <div className="mb-6 text-center">
-            <h1 className="text-xl font-bold text-slate-900">
+            <h1 className="text-xl font-bold text-[#2C3629]">
               ระบบจัดการข้อมูลนักเรียน
             </h1>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-[#687363] mt-1">
               {isSignUp ? 'สมัครสมาชิกเพื่อเข้าใช้งาน' : 'กรุณาเข้าสู่ระบบก่อนใช้งาน'}
             </p>
           </div>
@@ -230,14 +230,14 @@ export default function Home() {
             </div>
           )}
           {authMessage && (
-            <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg text-xs">
+            <div className="mb-4 p-3 bg-[#EBF0E5] border border-[#C5D4B8] text-[#3B5236] rounded-lg text-xs">
               {authMessage}
             </div>
           )}
 
           <form onSubmit={handleAuthSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#3B4737] mb-1">
                 อีเมล
               </label>
               <input
@@ -246,11 +246,11 @@ export default function Home() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 bg-white border border-[#C5D4B8] rounded-lg text-sm text-[#2C3629] focus:outline-none focus:ring-2 focus:ring-[#6B8E63]"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block text-sm font-medium text-[#3B4737] mb-1">
                 รหัสผ่าน
               </label>
               <input
@@ -260,13 +260,13 @@ export default function Home() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="อย่างน้อย 6 ตัวอักษร"
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 bg-white border border-[#C5D4B8] rounded-lg text-sm text-[#2C3629] focus:outline-none focus:ring-2 focus:ring-[#6B8E63]"
               />
             </div>
             <button
               type="submit"
               disabled={authSubmitting}
-              className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition disabled:opacity-50 cursor-pointer"
+              className="w-full py-2.5 bg-[#5B7B54] hover:bg-[#4A6644] text-white text-sm font-medium rounded-lg transition disabled:opacity-50 cursor-pointer"
             >
               {authSubmitting
                 ? 'กำลังดำเนินการ...'
@@ -276,7 +276,7 @@ export default function Home() {
             </button>
           </form>
 
-          <div className="mt-5 text-center text-xs text-slate-500">
+          <div className="mt-5 text-center text-xs text-[#687363]">
             {isSignUp ? 'มีบัญชีอยู่แล้ว?' : 'ยังไม่มีบัญชี?'}{' '}
             <button
               type="button"
@@ -285,7 +285,7 @@ export default function Home() {
                 setAuthError(null);
                 setAuthMessage(null);
               }}
-              className="text-indigo-600 font-medium hover:underline cursor-pointer"
+              className="text-[#4A6644] font-medium hover:underline cursor-pointer"
             >
               {isSignUp ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก'}
             </button>
@@ -296,28 +296,28 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F6F5EC] text-[#2C3629] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">
+            <h1 className="text-2xl font-bold text-[#2C3629]">
               ระบบจัดการข้อมูลนักเรียน (Student CRUD)
             </h1>
-            <p className="text-sm text-slate-500 mt-1">
-              เข้าสู่ระบบโดย <span className="font-medium text-slate-700">{session.user.email}</span>
+            <p className="text-sm text-[#687363] mt-1">
+              เข้าสู่ระบบโดย <span className="font-medium text-[#3B5236]">{session.user.email}</span>
             </p>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={openCreateModal}
-              className="inline-flex items-center justify-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-sm transition cursor-pointer"
+              className="inline-flex items-center justify-center px-4 py-2.5 bg-[#5B7B54] hover:bg-[#4A6644] text-white text-sm font-medium rounded-lg shadow-sm transition cursor-pointer"
             >
               + เพิ่มนักเรียนใหม่
             </button>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center justify-center px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium rounded-lg shadow-sm transition cursor-pointer"
+              className="inline-flex items-center justify-center px-4 py-2.5 bg-[#FFFDF9] border border-[#C5D4B8] hover:bg-[#EBF0E5] text-[#3B4737] text-sm font-medium rounded-lg shadow-sm transition cursor-pointer"
             >
               ออกจากระบบ
             </button>
@@ -338,21 +338,21 @@ export default function Home() {
             placeholder="ค้นหาด้วยรหัส, ชื่อ หรือเบอร์โทร..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full sm:w-80 px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full sm:w-80 px-4 py-2 bg-[#FFFDF9] border border-[#C5D4B8] rounded-lg text-sm text-[#2C3629] focus:outline-none focus:ring-2 focus:ring-[#6B8E63]"
           />
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="bg-[#FFFDF9] rounded-xl shadow-sm border border-[#D8E2D0] overflow-hidden">
           {loading ? (
-            <div className="p-8 text-center text-slate-500 text-sm">กำลังโหลดข้อมูล...</div>
+            <div className="p-8 text-center text-[#687363] text-sm">กำลังโหลดข้อมูล...</div>
           ) : filteredStudents.length === 0 ? (
-            <div className="p-8 text-center text-slate-500 text-sm">ไม่พบข้อมูลนักเรียน</div>
+            <div className="p-8 text-center text-[#687363] text-sm">ไม่พบข้อมูลนักเรียน</div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-100 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
+                  <tr className="bg-[#EBF0E5] border-b border-[#D8E2D0] text-xs font-semibold text-[#3B5236] uppercase">
                     <th className="py-3.5 px-4">SID</th>
                     <th className="py-3.5 px-4">รูปภาพ</th>
                     <th className="py-3.5 px-4">ชื่อ-นามสกุล</th>
@@ -361,32 +361,32 @@ export default function Home() {
                     <th className="py-3.5 px-4 text-right">จัดการ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-sm">
+                <tbody className="divide-y divide-[#E5ECE0] text-sm">
                   {filteredStudents.map((student) => (
-                    <tr key={student.sid} className="hover:bg-slate-50 transition">
-                      <td className="py-3.5 px-4 font-medium text-slate-700">{student.sid}</td>
+                    <tr key={student.sid} className="hover:bg-[#F3F6EE] transition">
+                      <td className="py-3.5 px-4 font-medium text-[#4A5745]">{student.sid}</td>
                       <td className="py-3.5 px-4">
                         {student.image ? (
                           <img
                             src={student.image}
                             alt={student.sname}
-                            className="w-10 h-10 rounded-full object-cover border border-slate-200"
+                            className="w-10 h-10 rounded-full object-cover border border-[#C5D4B8]"
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 text-xs">
+                          <div className="w-10 h-10 rounded-full bg-[#EBF0E5] flex items-center justify-center text-[#687363] text-xs">
                             ไม่มี
                           </div>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 font-medium text-slate-900">{student.sname}</td>
-                      <td className="py-3.5 px-4 text-slate-600">{student.phone?.trim() || '-'}</td>
-                      <td className="py-3.5 px-4 text-slate-500 text-xs">
+                      <td className="py-3.5 px-4 font-medium text-[#2C3629]">{student.sname}</td>
+                      <td className="py-3.5 px-4 text-[#4A5745]">{student.phone?.trim() || '-'}</td>
+                      <td className="py-3.5 px-4 text-[#687363] text-xs">
                         {new Date(student.created_at).toLocaleString('th-TH')}
                       </td>
                       <td className="py-3.5 px-4 text-right space-x-2">
                         <button
                           onClick={() => openEditModal(student)}
-                          className="px-3 py-1.5 text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-md transition cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-medium text-[#4A6644] bg-[#EBF0E5] hover:bg-[#DCE6D3] rounded-md transition cursor-pointer"
                         >
                           แก้ไข
                         </button>
@@ -430,13 +430,13 @@ export default function Home() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
-            <h2 className="text-lg font-bold text-slate-900 mb-4">
+          <div className="bg-[#FFFDF9] rounded-xl shadow-xl border border-[#D8E2D0] max-w-md w-full p-6">
+            <h2 className="text-lg font-bold text-[#2C3629] mb-4">
               {editingStudent ? 'แก้ไขข้อมูลนักเรียน' : 'เพิ่มนักเรียนใหม่'}
             </h2>
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#3B4737] mb-1">
                   ชื่อ-นามสกุล <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -445,11 +445,11 @@ export default function Home() {
                   value={sname}
                   onChange={(e) => setSname(e.target.value)}
                   placeholder="เช่น นาย สมชาย ใจดี"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 bg-white border border-[#C5D4B8] rounded-lg text-sm text-[#2C3629] focus:outline-none focus:ring-2 focus:ring-[#6B8E63]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#3B4737] mb-1">
                   เบอร์โทรศัพท์
                 </label>
                 <input
@@ -457,11 +457,11 @@ export default function Home() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="เช่น 0812345678"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 bg-white border border-[#C5D4B8] rounded-lg text-sm text-[#2C3629] focus:outline-none focus:ring-2 focus:ring-[#6B8E63]"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-[#3B4737] mb-1">
                   รูปภาพ (ย่อขนาดอัตโนมัติไม่เกิน 800 KB)
                 </label>
                 <input
@@ -469,19 +469,19 @@ export default function Home() {
                   accept="image/*"
                   onChange={handleImageChange}
                   disabled={compressing}
-                  className="w-full text-sm text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100 cursor-pointer"
+                  className="w-full text-sm text-[#687363] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-[#EBF0E5] file:text-[#4A6644] hover:file:bg-[#DCE6D3] cursor-pointer"
                 />
                 {compressing && (
-                  <p className="text-xs text-indigo-600 mt-1">กำลังลดขนาดรูปภาพ...</p>
+                  <p className="text-xs text-[#4A6644] mt-1">กำลังลดขนาดรูปภาพ...</p>
                 )}
                 {image && !compressing && (
                   <div className="mt-2 flex items-center gap-3">
                     <img
                       src={image}
                       alt="Preview"
-                      className="w-16 h-16 rounded-lg object-cover border border-slate-200"
+                      className="w-16 h-16 rounded-lg object-cover border border-[#C5D4B8]"
                     />
-                    <div className="text-xs text-slate-500 space-y-1">
+                    <div className="text-xs text-[#687363] space-y-1">
                       {imageBlob && (
                         <p>ขนาด: {(imageBlob.size / 1024).toFixed(1)} KB</p>
                       )}
@@ -503,14 +503,14 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer"
+                  className="px-4 py-2 text-sm font-medium text-[#3B4737] bg-[#EBF0E5] hover:bg-[#DCE6D3] rounded-lg transition cursor-pointer"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 text-sm font-medium text-white bg-[#5B7B54] hover:bg-[#4A6644] rounded-lg transition disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? 'กำลังบันทึก...' : 'บันทึก'}
                 </button>
